@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Videogame Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5 col-md-6">
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <h3 class="text-center mb-4"
+          th:text="${videogame.id == null ? 'Nuevo Videojuego' : 'Editar Videojuego'}">
+      </h3>
+
+      <form th:action="@{${videogame.id == null} ? '/add-videogame' : '/videogame/edit/'+${videogame.id}}"
+            th:object="${videogame}" method="post">
+
+        <div class="mb-3">
+          <label class="form-label">Nombre</label>
+          <input th:field="*{name}" class="form-control" type="text" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Precio</label>
+          <input th:field="*{precio}" class="form-control" type="number" step="0.01" min="0" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Stock</label>
+          <input th:field="*{stock}" class="form-control" type="number" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <textarea th:field="*{description}" class="form-control" rows="3" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Categoría</label>
+          <select th:field="*{category}" class="form-select" required>
+            <option value="" selected>Seleccione una categoría</option>
+            <th:block th:each="category : ${categories}">
+              <option th:value="${category.id}" th:text="${category.name}"></option>
+            </th:block>
+          </select>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <a href="/" class="btn btn-outline-secondary">Cancelar</a>
+          <button class="btn btn-primary" type="submit">
+            Guardar
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
