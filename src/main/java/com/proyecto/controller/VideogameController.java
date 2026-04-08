@@ -1,7 +1,8 @@
 package com.proyecto.controller;
 
 import com.proyecto.model.Videogame;
-import com.proyecto.service.CategoryService;
+import com.proyecto.service.ConsolaService;
+import com.proyecto.service.GeneroService;
 import com.proyecto.service.VideogameService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -18,7 +19,10 @@ import java.util.stream.Collectors;
 @Controller
 public class VideogameController {
     @Autowired
-    CategoryService categoryService;
+    GeneroService generoService;
+
+    @Autowired
+    ConsolaService consolaService;
 
     @Autowired
     VideogameService videogameService;
@@ -40,7 +44,8 @@ public class VideogameController {
     @GetMapping("/add-videogame")
     public String getFormVideogame(Model model){
         model.addAttribute("videogame", new Videogame());
-        model.addAttribute("categories", categoryService.getAllCategories());
+        model.addAttribute("generos", generoService.getAll());
+        model.addAttribute("consolas", consolaService.getAll());
         return "videogame/add-videogame";
     }
 
@@ -54,7 +59,8 @@ public class VideogameController {
     public String getFormVideogameEdit(@PathVariable Long id, Model model){
         Videogame videogame = videogameService.getVideogameById(id).orElseThrow();
         model.addAttribute("videogame", videogame);
-        model.addAttribute("categories", categoryService.getAllCategories());
+        model.addAttribute("generos", generoService.getAll());
+        model.addAttribute("consolas", consolaService.getAll());
         return "videogame/add-videogame";
     }
 

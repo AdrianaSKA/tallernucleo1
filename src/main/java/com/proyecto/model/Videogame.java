@@ -11,12 +11,18 @@ public class Videogame {
     private String name;
     private double precio;
     private int stock;
-    private String description;
 
+    private int calificacion;
 
     @ManyToOne
-    @JoinColumn(name="category_id", nullable = false)
-    private Category category;
+    @JoinColumn(name="genero_id", nullable = false)
+    private Genero genero;
+
+    @ManyToOne
+    @JoinColumn(name="consola_id", nullable = false)
+    private Consola consola;
+
+
 
     public Long getId() {
         return id;
@@ -50,19 +56,27 @@ public class Videogame {
         this.stock = stock;
     }
 
-    public String getDescription() {
-        return description;
+    public int getCalificacion() {
+        return calificacion;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setCalificacion(int calificacion) {
+        this.calificacion = calificacion;
     }
 
-    public Category getCategory() {
-        return category;
+    public Genero getGenero() {
+        return genero;
     }
 
-    public void setCategory(Category category) {
-        this.category = category;
+    public void setGenero(Genero genero) {
+        this.genero = genero;
+    }
+
+    public Consola getConsola() {
+        return consola;
+    }
+
+    public void setConsola(Consola consola) {
+        this.consola = consola;
     }
 }

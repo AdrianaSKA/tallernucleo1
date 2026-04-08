@@ -36,9 +36,10 @@
             <th>ID</th>
             <th>Nombre</th>
             <th>Precio</th>
-            <th>Categoría</th>
+            <th>Género</th>
             <th>Stock</th>
-            <th>Descripción</th>
+            <th>Calificación</th>
+            <th>Consola</th>
             <th th:if="${role != 'ROLE_USER'}">Acciones</th>
         </tr>
         </thead>
@@ -48,9 +49,10 @@
             <td th:text="${videogame.id}"></td>
             <td th:text="${videogame.name}"></td>
             <td th:text="${videogame.precio}"></td>
-            <td th:text="${videogame.category.name}"></td>
+            <td th:text="${videogame.genero.nombre}"></td>
             <td th:text="${videogame.stock}"></td>
-            <td th:text="${videogame.description}"></td>
+            <td th:text="${videogame.calificacion}"></td>
+            <td th:text="${videogame.consola.nombre}"></td>
 
             <td th:if="${role != 'ROLE_USER'}">
                 <a th:href="@{/videogame/edit/{id}(id=${videogame.id})}"

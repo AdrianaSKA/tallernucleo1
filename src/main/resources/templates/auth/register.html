@@ -15,6 +15,7 @@
         <h6 class="card-subtitle mb-2 text-body-secondary">Nuevo usuario</h6>
         <input th:field=*{username} class="form-control form-control-sm" type="text" placeholder="Usuario" aria-label=".form-control-sm example">
         <input th:field=*{email} class="form-control form-control-sm" type="text" placeholder="Email" aria-label=".form-control-sm example">
+        <input th:field="*{telefono}" class="form-control form-control-sm" type="text" placeholder="Teléfono">
         <input th:field=*{date} class="form-control form-control-sm" type="text" placeholder="Fecha (aaaa-mm-dd)" aria-label=".form-control-sm example">
         <input th:field=*{password} class="form-control form-control-sm" type="password" placeholder="Contraseña" aria-label=".form-control-sm example">
         <div th:if="${param.duplicate}" class="alert alert-danger" role="alert">Usuario ya registrado</div>
